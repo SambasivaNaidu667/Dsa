@@ -222,4 +222,33 @@ public class Linkedlisst {
         tail=cycleEnd;
 
     }
+    Node merge_sorted(Linkedlisst a, Linkedlisst b){
+        if (a == b) {
+            return a == null ? null : a.head;
+        }
+
+        Node first = a == null ? null : a.head;
+        Node second = b == null ? null : b.head;
+        Node dummy = new Node(0);
+        Node mergedTail = dummy;
+
+        while (first != null && second != null) {
+            if (first == second) {
+                mergedTail.next = first;
+                return dummy.next;
+            }
+
+            if (first.data <= second.data) {
+                mergedTail.next = first;
+                first = first.next;
+            } else {
+                mergedTail.next = second;
+                second = second.next;
+            }
+            mergedTail = mergedTail.next;
+        }
+
+        mergedTail.next = first != null ? first : second;
+        return dummy.next;
+    }
 }
