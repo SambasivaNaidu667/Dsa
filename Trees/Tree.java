@@ -157,6 +157,59 @@ public class Tree {
     }
 
     }
+    void printKlevel(Node root,int k){
+        if(root==null || k<=0){
+            return ;
+        }
+        if(k==1){
+            System.out.println(root.data);
+            return;
+        }
+        printKlevel(root.left, k-1);
+        printKlevel(root.right, k-1);
+
+    }
+    boolean Exist(Node root,Node x){
+        if(root==null || x==null){
+            return false;
+        }
+        if(root==x){
+            return true;
+        }
+        return Exist(root.left,x) || Exist(root.right,x);
+
+    }
+    //
+    Node lowestCommonAncestor(Node root,Node P,Node Q){
+            if(!Exist(root,P) || !Exist(root,Q)){
+                return null;
+            }
+            return findLowestCommonAncestor(root, P, Q);
+    }
+
+    private Node findLowestCommonAncestor(Node root,Node P,Node Q){
+            if(root==null){
+                return null;
+            }
+            if(root==P || root==Q){
+                    return root;
+
+            }
+
+            Node leftLca=findLowestCommonAncestor(root.left, P, Q);
+            Node RightLca=findLowestCommonAncestor(root.right, P, Q);
+
+            if(leftLca!=null && RightLca!=null){
+                return root;
+            }
+            else if(leftLca!=null){
+                return leftLca;
+            }
+            else{
+                return RightLca;
+            }
+
+    }
 
 }
 class Pair{
